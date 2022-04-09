@@ -6,7 +6,7 @@ The main focus of the library is just to simplify working with data stored in Az
 
 ## Main Features
 
-The sections below outline the main feature areas in `Denomica.Cosmos.Extensions`.
+The sections below outline the main feature areas in `Denomica.Cosmos.Extensions`. In the future, there will most likely be more functionality than the ones described below.
 
 ### Simplify Paging
 
@@ -19,3 +19,5 @@ When you upsert (update or insert) data with the generic [`UpsertItemAsync<T>`](
 > Remember that the `item` parameter can be typed anything that is derived from the type `T`.
 
 ### Handle HTTP 429 Responses
+
+The Cosmos SDK handles HTTP 429 (too many requests) in most cases by retrying any request that produces a HTTP 429 response. You can even increase the number of retries for the SDK, but you still have a configured maximum. `Denomica.Cosmos.Extensions` takes another approach and retries such requests indefinitely. Even when using `Denomica.Cosmos.Extensions`, you can configure [Cosmos DB .NET SDK v3](https://docs.microsoft.com/azure/cosmos-db/sql/sql-api-sdk-dotnet-standard) with a higher retry count, because this library is completely built on top of the official SDK.
