@@ -16,11 +16,15 @@ The sections below outline the main feature areas in `Denomica.Cosmos.Extensions
 
 This library makes use of async enumerables for querying data in a container. This means that you don't have to handle paging and continuation tokens when getting your data. You simply enumerate the async enumerable, and Denomica.Cosmos.Extensions will take care of the paging for you behind the scenes.
 
+For more information on querying, see the [Query Items](Query-Items) section.
+
 ### Improved Upserting
 
 When you upsert (update or insert) data with the generic [`UpsertItemAsync<T>`](https://docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.upsertitemasync) method, the response will be typed as the type specified in the type parameter `T`. This is all good in most cases, but sometimes you might need to return the response as the same type that was passed in as the `item` parameter to the [`UpsertItemAsync<T>`](https://docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.upsertitemasync) method.
 
 > Remember that the `item` parameter can be typed anything that is derived from the type `T`.
+
+For more information on upserting, see the [Upsert Items](Upsert-Items) section.
 
 ### Handle HTTP 429 Responses
 
