@@ -32,3 +32,7 @@ await foreach(var item in proxy.QueryItemsAsync(query))
     // Do something with the item...
 }
 ```
+
+## Using Linq and Typed Items
+
+The sample below shows you how you use linq and strongly typed items to query for data.
