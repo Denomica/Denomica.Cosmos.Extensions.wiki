@@ -25,3 +25,12 @@ var result2 = await proxy.UpsertItemAsync<Vehicle>(mb);
 Console.WriteLine($"Type of result1: {result1.GetType().Name}");
 Console.WriteLine($"Type of result2: {result2.GetType().Name}");
 ```
+
+This would output the following text to the console.
+
+```
+Type of result1: Vehicle
+Type of result2: Car
+```
+
+This can be very handy in some cases. Especially if you have a data model with a shared parent class for the items you store in your container, and you cannot always determine the type parameter for each of the different types of items you are storing. You only know their shared base class.
