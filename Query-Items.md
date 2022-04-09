@@ -1,1 +1,3 @@
--
+Querying data in Cosmos DB and enumerating over large set of items require some boilerplate code that handles paging. `Denomica.Cosmos.Extensions` simplifies this by leveraging the [`IAsyncEnumerable<T>`](https://docs.microsoft.com/archive/msdn-magazine/2019/november/csharp-iterating-with-async-enumerables-in-csharp-8) interface. This means that you don't have to handle paging (if you don't want to) and simply enumerate through all of your query results. `Denomica.Cosmos.Extensions` will take care of the paging for you behind the scenes.
+
+The code samples below show you how you leverage this feature in your code. The samples assume that you have set up a [`ContainerProxy`](https://github.com/Denomica/Denomica.Cosmos.Extensions/blob/main/Denomica.Cosmos.Extensions/ContainerProxy.cs) class instance as described in the [Getting Started](Getting-Started) section.
