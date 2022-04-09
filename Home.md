@@ -4,6 +4,10 @@ This library was created from a need in multiple projects, where the same things
 
 The main focus of the library is just to simplify working with data stored in Azure Cosmos DB, and implement features and functionality not implemented or available in the [Cosmos DB .NET SDK v3](https://docs.microsoft.com/azure/cosmos-db/sql/sql-api-sdk-dotnet-standard).
 
+## Getting Started
+
+`Denomica.Cosmos.Extensions` is available on [Nuget](https://www.nuget.org/packages/Denomica.Cosmos.Extensions). When you've installed the package, you just create an instance of the [`ContainerProxy`](https://github.com/Denomica/Denomica.Cosmos.Extensions/blob/main/Denomica.Cosmos.Extensions/ContainerProxy.cs) class. For details, see the [Getting Started](Getting-Started) section.
+
 ## Main Features
 
 The sections below outline the main feature areas in `Denomica.Cosmos.Extensions`. In the future, there will most likely be more functionality than the ones described below.
