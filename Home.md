@@ -12,9 +12,9 @@ The main focus of the library is just to simplify working with data stored in Az
 
 The sections below outline the main feature areas in `Denomica.Cosmos.Extensions`. In the future, there will most likely be more functionality than the ones described below.
 
-### Simplify Paging
+### Simplify Querying
 
-This library makes use of async enumerables for querying data in a container. This means that you don't have to handle paging and continuation tokens when getting your data. You simply enumerate the async enumerable, and Denomica.Cosmos.Extensions will take care of the paging for you behind the scenes.
+This library makes use of async enumerables for querying data in a container. This means that you don't have to handle paging and/or continuation tokens when getting your data. You simply enumerate the async enumerable, and Denomica.Cosmos.Extensions will take care of the paging for you behind the scenes.
 
 For more information on querying, see the [Query Items](Query-Items) section.
 
