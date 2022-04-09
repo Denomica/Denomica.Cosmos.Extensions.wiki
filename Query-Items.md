@@ -29,10 +29,37 @@ var query = new QueryDefinitionBuilder()
 
 await foreach(var item in proxy.QueryItemsAsync(query))
 {
-    // Do something with the item...
+    // Do something with the JsonElement item...
 }
 ```
 
-## Using Linq and Typed Items
+## Using LINQ and Typed Items
 
-The sample below shows you how you use linq and strongly typed items to query for data.
+The sample below shows you how you use [LINQ](https://docs.microsoft.com/dotnet/csharp/programming-guide/concepts/linq/) and strongly typed items to query for data.
+
+``` C#
+using System;
+using System.Linq;
+using Microsoft.Azure.Cosmos;
+using Microsoft.Azure.Cosmos.Linq;
+using Denomica.Cosmos.Extensions;
+
+public class MyItem
+{
+    public string Id { get; set; } = Guid.NewGuid().ToString();
+    
+    public DateTime Created { get; set; } = DateTime.UtcNow;
+}
+
+var now = DateTime.UtcNow;
+var query = from x in proxy.GetItemLinqQueryable<MyItem>()
+            where x.Created < DateTime.UtcNow.AddDays(-7)
+            orderby x.Created descending
+            select x;
+
+await foreach(var item in proxy.QueryItemsAsync(query))
+{
+    // Process each query result here...
+}
+
+```
