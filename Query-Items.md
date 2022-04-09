@@ -5,3 +5,30 @@ The code samples below show you how you leverage this feature in your code. The 
 ## Using `QueryDefinition` to Return `JsonElement` Objects
 
 This sample shows how you use a [`QueryDefinition`](https://docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.querydefinition) object to query for data that is returned as a collection of [`JsonElement`](https://docs.microsoft.com/dotnet/api/system.text.json.jsonelement) objects.
+
+The code below will enumerate through all items that match the criteria specified in `query`.
+
+``` C#
+using System;
+using Microsoft.Azure.Cosmos;
+using Denomica.Cosmos.Extensions;
+
+var query = new QueryDefinitionBuilder()
+    .AppendQueryText("select * from c")
+    .AppendQueryText(" where")
+    
+    .AppendQueryText(" c.documentType = @documentType")
+    .WithParameter("@documentType", "SomeValue")
+    
+    .AppendQueryText(" and c.date > @now")
+    .WithParameter("@now", DateTime.Now)
+    
+    .AppendQueryText(" order by c.created")
+    
+    .Build();
+
+await foreach(var item in proxy.QueryItemsAsync(query))
+{
+    // Do something with the item...
+}
+```
