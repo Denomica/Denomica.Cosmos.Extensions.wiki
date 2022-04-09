@@ -1,0 +1,1 @@
+The `Denomica.Cosmos.Extensions` library is available on [Nuget](https://www.nuget.org/packages/Denomica.Cosmos.Extensions).
