@@ -25,3 +25,5 @@ When you upsert (update or insert) data with the generic [`UpsertItemAsync<T>`](
 ### Handle HTTP 429 Responses
 
 The Cosmos SDK handles HTTP 429 (too many requests) in most cases by retrying any request that produces a HTTP 429 response. You can even increase the number of retries for the SDK, but you still have a configured maximum. `Denomica.Cosmos.Extensions` takes another approach and retries such requests indefinitely. Even when using `Denomica.Cosmos.Extensions`, you can configure [Cosmos DB .NET SDK v3](https://docs.microsoft.com/azure/cosmos-db/sql/sql-api-sdk-dotnet-standard) with a higher retry count, because this library is completely built on top of the official SDK.
+
+Currently, this is completely invisible to your code, and there are no additional settings or configuration to control this feature.
