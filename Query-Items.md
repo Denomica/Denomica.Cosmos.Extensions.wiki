@@ -4,4 +4,4 @@ The code samples below show you how you leverage this feature in your code. The 
 
 ## Using `QueryDefinition` to Return `JsonElement` Objects
 
-This sample shows how you use a `QueryDefinition` object to query for data that is returned as a collection of `JsonElement` objects.
+This sample shows how you use a [`QueryDefinition`](https://docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.querydefinition) object to query for data that is returned as a collection of [`JsonElement`](https://docs.microsoft.com/dotnet/api/system.text.json.jsonelement) objects.
