@@ -63,3 +63,55 @@ await foreach(var item in proxy.QueryItemsAsync(query))
 }
 
 ```
+
+## Paging Through Results
+
+Sometimes you want to handle query results in pages of a set number of items. The code below shows you how you can do that.
+
+``` C#
+using System;
+using Microsoft.Azure.Cosmos;
+using Denomica.Cosmos.Extensions;
+
+var result = proxy.QueryItemsAsync(
+    new QueryDefinition("select * from c order by c._ts desc"),
+    new QueryOptions { MaxItemCount = 20 }
+);
+while(null != result)
+{
+    // Handle items.
+    foreach(var item in result.Items)
+    {
+        //...
+    }
+
+    result = await result.GetNextResultAsync();
+}
+```
+
+You can also use the continuation token to handle the paging. This is useful for instance if you want to support round trips between your client and server. The code below shows you how you can handle paging with the continuation token.
+
+``` C#
+using System;
+using Microsoft.Azure.Cosmos;
+using Denomica.Cosmos.Extensions;
+
+string? continuationToken = null;
+var query = new QueryDefinition("select * from c");
+
+do
+{
+    var result = await proxy.QueryItemsAsync(
+        query,
+        new QueryOptions { ContinuationToken = continuationToken }
+    );
+    continuationToken = result.ContinuationToken;
+
+    foreach(var item in result.Items)
+    {
+        //...
+    }
+
+} while (continuationToken?.Length > 0);
+
+```
