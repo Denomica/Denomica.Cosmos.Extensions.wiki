@@ -1,4 +1,4 @@
-The Denomica.Cosmos.Extensions library exposes the following classes that you can use as base for your data models for Cosmos DB.
+The `Denomica.Cosmos.Extensions` library exposes the following classes that you can use as base for your data models for Cosmos DB.
 
 ## `DocumentBase` Class
 
