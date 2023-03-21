@@ -12,6 +12,12 @@ The main focus of the library is just to simplify working with data stored in Az
 
 The sections below outline the main feature areas in `Denomica.Cosmos.Extensions`. In the future, there will most likely be more functionality than the ones described below.
 
+### Data Modelling
+
+When you build solutions that use Cosmos DB, you probably create a set of classes that represent the data model that you want to store in Cosmos DB. Very often, you create the same base classes over and over again. The data modelling support in this library is a set of classes that provide the functionality that we often find ourselves rewriting in every project.
+
+For more information on data modelling see the [Data Modelling](Data-Modelling) section.
+
 ### Simplify Querying
 
 This library makes use of async enumerables for querying data in a container. This means that you don't have to handle paging and/or continuation tokens when getting your data. You simply enumerate the async enumerable, and Denomica.Cosmos.Extensions will take care of the paging for you behind the scenes.
